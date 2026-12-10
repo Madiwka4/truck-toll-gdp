@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Truck toll and GDP by district</title>
-<meta name="claude:search" content="Plain HTML page comparing truck toll traffic with GDP for the districts of Saarland and Rheinland-Pfalz, Germany, 2019 to 2026. A year slider and selects for state and truck data (toll-km or passages) colour a truck map with a GDP map beside it and fill a table; a district select shows one district year by year.">
+<meta name="claude:search" content="Plain HTML page comparing truck toll traffic with GDP for the districts of Saarland and Rheinland-Pfalz, Germany, 2019 to 2026. A year slider and selects for state and truck data (toll-km or passages) colour a truck map with a GDP map beside it and fill a table; a district select shows one district in zoomable monthly (since 2019) and daily (last 12 months) line charts.">
 <style>
 table { border-collapse: collapse; }
 th, td { border: 1px solid #999; padding: 2px 6px; }
@@ -49,14 +49,19 @@ Seminar project "Estimating Regional Development from Truck Toll Data in Germany
 <p id="gdp-legend"></p>
 </div>
 </div>
-<p>Click a district on either map to see it year by year below.</p>
+<p>Click a district on either map to see it over time below.</p>
 
 <h2>All districts</h2>
 <div style="overflow-x:auto"><table id="table"></table></div>
 <p id="corr"></p>
 
-<h2>Discritcs per year</h2>
-<p><label>District: <select id="district"></select></label></p>
+<h2>One district over time</h2>
+<p><label>District: <select id="district"></select></label> (or click a district on a map). Drag on a chart to zoom in, double-click to zoom out.</p>
+<h3 id="month-title">Monthly</h3>
+<div id="month-chart" style="height:360px"></div>
+<h3 id="day-title">Daily</h3>
+<div id="day-chart" style="height:360px"></div>
+<h3>Year by year</h3>
 <table id="history"></table>
 
 
@@ -67,6 +72,7 @@ Seminar project "Estimating Regional Development from Truck Toll Data in Germany
 <li><a href="https://www.statistikportal.de/de/vgrdl/publikationen#ak-vgrdl">Statistische Ämter: VGR der Länder, Kreisergebnisse (GDP)</a></li>
 </ul>
 
+<script src="https://cdn.jsdelivr.net/npm/plotly.js-basic-dist-min@2.35.2/plotly-basic.min.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
