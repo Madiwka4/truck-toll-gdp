@@ -101,10 +101,6 @@ function update() {
     `<tr><th align="left">District</th><th class="n">${m.label} ${y}${star}<br>(${m.unit})</th><th class="n">Change vs.<br>${star ? 'Jan–Oct ' : ''}${y - 1}</th>` +
     `<th class="n">GDP ${y}${star}<br>(${g.unit})</th><th class="n">Change vs.<br>${y - 1}</th></tr>` +
     order.map(d => row(d.ags, d.name, 'td')).join('') + row(S.ags, `${S.name} (all districts)`, 'th');
-  const r = S.corr[y];
-  $('corr').textContent = r
-    ? `Across the ${S.n} districts in ${y}, GDP correlates with truck toll-km at r = ${num(r.km, 2)} and with truck passages at r = ${num(r.pass, 2)}.`
-    : `District GDP for ${y} is not published yet, so it cannot be compared with truck traffic.`;
 
   // one district, year by year; the year on the slider in bold
   const h = S.values[sel], M = S.metrics;
