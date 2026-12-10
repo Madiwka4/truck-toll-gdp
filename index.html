@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Truck toll and GDP by district</title>
+<meta name="claude:search" content="Plain HTML page comparing truck toll traffic with GDP for the districts of Saarland and Rheinland-Pfalz, Germany, 2019 to 2026. A year slider and selects for state and truck data (toll-km or passages) colour a truck map with a GDP map beside it and fill a table; a district select shows one district year by year.">
+<style>
+table { border-collapse: collapse; }
+th, td { border: 1px solid #999; padding: 2px 6px; }
+.maps { display: flex; gap: 1em; }
+.maps > div { flex: 1 1 0; min-width: 0; }
+.n { text-align: right; white-space: nowrap; }
+svg { max-width: 100%; height: auto; }
+svg path { cursor: pointer; }
+</style>
+</head>
+<body>
+<h1>Truck toll and GDP by district</h1>
+<p>Truck toll data and district GDP for the districts of Saarland and Rheinland-Pfalz, 2019 to 2026.
+Seminar project "Estimating Regional Development from Truck Toll Data in Germany"
+(Madi Turgunov, Tim Kruse, Timo Treitz).</p>
+
+<p>
+<label>State: <select id="state">
+<option value="saarland">Saarland</option>
+<option value="rheinland-pfalz">Rheinland-Pfalz</option>
+</select></label>
+<label>Truck data: <select id="metric">
+<option value="km">Truck toll-km</option>
+<option value="pass">Truck passages</option>
+</select></label>
+</p>
+<p><label>Year: <input type="range" id="year" min="2019" max="2026" step="1" value="2024"></label> <b id="year-out">2024</b></p>
+
+<h2 id="maps-title">Maps</h2>
+<p id="status">Loading…</p>
+<div class="maps">
+<div>
+<h3 id="truck-title"></h3>
+<p id="truck-note"></p>
+<svg id="truck-map" width="600" height="450"></svg>
+<p id="truck-legend"></p>
+</div>
+<div>
+<h3 id="gdp-title"></h3>
+<p id="gdp-note"></p>
+<svg id="gdp-map" width="600" height="450"></svg>
+<p id="gdp-legend"></p>
+</div>
+</div>
+<p>Click a district on either map to see it year by year below.</p>
+
+<h2>All districts</h2>
+<div style="overflow-x:auto"><table id="table"></table></div>
+<p id="corr"></p>
+
+<h2>Discritcs per year</h2>
+<p><label>District: <select id="district"></select></label></p>
+<table id="history"></table>
+
+
+<h2>Sources</h2>
+<ul>
+<li><a href="https://www.balm.bund.de/DE/Service/Open-Data/MautdatenBund/mautdatenbund_node.html">BALM: Mautdaten Bund (monthly toll statistics per segment)</a></li>
+<li><a href="https://lkw-verkehrsportal.de/">Toll Collect / BALM: Lkw-Verkehrsportal (segment geometry)</a></li>
+<li><a href="https://www.statistikportal.de/de/vgrdl/publikationen#ak-vgrdl">Statistische Ämter: VGR der Länder, Kreisergebnisse (GDP)</a></li>
+</ul>
+
+<script src="app.js"></script>
+</body>
+</html>
